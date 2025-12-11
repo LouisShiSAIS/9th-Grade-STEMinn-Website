@@ -1,0 +1,270 @@
+body {
+    background-color: black;
+    font-family: 'CustomRS', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    color: white;
+}
+
+.big-heading{
+    text-align: center;
+    margin-top: -2.5%;
+    text-shadow: 0 0 6px rgb(255, 255, 255), 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.main-intro {
+    text-align: center;
+    margin-top: 5%;
+    margin-bottom: 2.5%;
+}
+
+.small-heading{
+    text-align: center;
+    margin-top: -0.5%;
+    text-shadow: 0 0 6px rgb(255, 255, 255), 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.centered-text {
+    text-align: center;
+}
+
+/* Styles for the main navigation bar */
+
+.header-inner {
+    display:inline-block;
+    background:none;
+    border:none;
+    padding:0;
+    cursor:pointer;
+}
+
+.logo-btn {
+    height:40px;
+    display:block;
+    margin-bottom: 0.5rem;
+}
+
+.main-nav {
+    font-size: 20px;
+    display:flex;
+    gap:1.5rem;
+}
+
+
+.main-logo {
+    display: block;
+    margin: 0 auto;
+    width: 25%;
+}
+
+.logo-small {
+    display: block;
+    margin: 0 auto;
+    width: 120px;
+}
+
+.header {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:0rem 1rem;
+}
+
+
+/* Styles for the navigation pictures section */
+
+.main-nav-pic {
+    display: block;
+    margin: 0;
+    transition: transform 250ms ease, filter 250ms ease;
+    will-change: transform, filter;
+    width: 450px;
+    height: auto;
+}
+
+.nav-pics {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: nowrap;
+
+}
+
+.nav-pics > a {
+    position: relative;
+    overflow: hidden;
+    display: inline-block;
+    border-radius: 6px;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.nav-pic {
+    display: block;
+    margin: 0;
+    transition: transform 250ms ease, filter 250ms ease;
+    will-change: transform, filter;
+    width: 650px;
+    height: auto;
+}
+
+.nav-pics > a::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0,0,0,0);
+    transition: background 250ms ease;
+    pointer-events: none;
+}
+
+.nav-pics .nav-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    font-size: 20px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 200ms ease, transform 200ms ease;
+    transform: translateY(6px);
+    text-shadow: 0 0 6px rgba(0,0,0,0.6);
+}
+
+.nav-pics > a:hover::before,
+.nav-pics > a:focus-visible::before {
+    background: rgba(0,0,0,0.45);
+}
+
+.nav-pics > a:hover .nav-pic,
+.nav-pics > a:focus-visible .nav-pic {
+    filter: brightness(0.65);
+    transform: scale(1.02);
+}
+
+.nav-pics > a:hover .main-nav-pic,
+.nav-pics > a:focus-visible .main-nav-pic {
+    filter: brightness(0.65);
+    transform: scale(1.02);
+}
+
+.nav-pics > a:hover .nav-caption,
+.nav-pics > a:focus-visible .nav-caption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin: 1rem;
+    margin-top: 2rem;
+    padding: 0.75rem 0.5rem 0.25rem;
+    border-top: 1px solid rgba(255,255,255,0.1);
+}
+
+/* Styles for embedded videos */
+
+.video {
+    border-radius: 6px;
+    overflow: hidden;
+    display: block;
+    border: none;
+    box-shadow: 0 6px 18px rgba(0,0,0,0.6);
+    transition: box-shadow 220ms ease, transform 220ms ease;
+    margin: 0 auto;
+}
+
+.video:hover,
+.video:focus-visible {
+    transform: translateY(-2px);
+    outline: none;
+}
+
+.video.playing {
+    box-shadow:
+      0 0 50px rgba(255,255,255,0.25),
+      0 0 80px rgba(255,255,255,0.12),
+      0 12px 30px rgba(0,0,0,0.6);
+}
+
+/* Styles for individual pictures */
+.indv-pic {
+    display: block;
+    margin-left: 5rem;
+    border-radius: 6px;
+    width: 650px;
+    height: auto;
+
+}
+
+/* Custom font face for the website */
+@font-face {
+  font-family: 'CustomRS';
+  src: url('Fonts/ITC\ Franklin\ Gothic\ Std\ Book.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Makes all links and buttons have a glowing effect on hover/focus */
+a,
+button,
+.button,
+.btn,
+.main-nav .nav-btn {
+    color: white;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: color 180ms ease, text-shadow 180ms ease, box-shadow 180ms ease;
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible,
+button:hover,
+button:focus-visible,
+.button:hover,
+.button:focus-visible,
+.btn:hover,
+.btn:focus-visible,
+.main-nav .nav-btn:hover,
+.main-nav .nav-btn:focus-visible {
+    color: #ffffff;
+    text-shadow:
+      0 0 6px rgba(255,255,255,0.9),
+      0 0 12px rgba(255,255,255,0.6);
+    outline: none;
+}
+
+/* Styles for each car page*/
+
+.car-page {
+    display: flex; 
+    align-items: center; 
+    gap: 2rem;
+}
+
+.car-title {
+    margin-left: 5rem;
+    margin-top: 4rem;
+    font-size: 48px;
+    text-shadow: 0 0 6px rgb(255, 255, 255), 0 0 12px rgba(255, 255, 255, 0.6);
+}
+
+.car-page-image{
+    margin-right: 5rem;
+    font-size: 20px;
+    line-height: 30px;
+}
+
+/* Styles for model navigation */
+
+.intro {
+    text-align: center;
+    margin-left: 4rem;
+    margin-right: 4rem;
+}

@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Porsche RS Wiki</title>
+  <link rel="icon" href="favicon.ico" type="image/x-icon"> <!-- Logo icon that shows in the tab of the browser-->
+  <link rel="icon" href="Images/RS logo square.png" sizes="32x32" type="image/png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="styles.css" /> <!-- Imports styles from an external CSS file -->
+  <meta name="description" content="Encyclopedia on Porsche's Rennsport Division" />
+</head>
+
+<body>
+    <header>
+    <div class="header"> <!-- Navigation to other pages -->
+      <a href="index.html" aria-label="Home" class="header-inner">
+        <img src="Images/RS logo.png" alt="Porsche RS logo" class="logo-btn"/>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary navigation">
+        <a href="history.html" class="nav-btn" role="button" >History</a>
+        <a href="track.html" class="nav-btn" role="button" >Track Cars</a>
+        <a href="cars.html" class="nav-btn" role="button" >Road Cars</a>
+      </nav>
+    </div>
+    </header>
+    <main>
+      <img class="logo-small" src="Images/RS logo.png">
+      <h2 class="small-heading">Porsche Rennsport History</h2> <!-- Topic of the page -->
+      <p class="intro">The Rennsport badge carries motorsport pedigree and decades of heritage. It is only given to Porsche's most performance-oriented, track-focused models.</p>
+      <iframe
+        id="yt-player"
+        class="video" 
+        width="1000" 
+        height="563" 
+        src="https://www.youtube.com/embed/3gYDRSZogFE?si=dRLJNv6sVR3TiYj3&amp;start=127&amp;enablejsapi=1" 
+        title="Youtube video player" 
+        frameborder="0" 
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+        referrerpolicy="strict-origin-when-cross-origin" 
+        allowfullscreen>
+      </iframe>
+      <script>
+        // load YouTube IFrame API
+        (function(){
+          var tag = document.createElement('script');
+          tag.src = "https://www.youtube.com/iframe_api";
+          document.head.appendChild(tag);
+        })();
+
+        var player;
+        function onYouTubeIframeAPIReady() {
+          player = new YT.Player('yt-player', {
+            events: { 'onStateChange': onPlayerStateChange }
+          });
+        }
+        function onPlayerStateChange(e) {
+          var el = document.getElementById('yt-player');
+          if (!el) return;
+          // YT.PlayerState.PLAYING === 1
+          if (e.data === YT.PlayerState.PLAYING) el.classList.add('playing');
+          else el.classList.remove('playing');
+        }
+      </script>
+    </main>
+    <footer> <!-- footer including the creator, and a link to the sources of the images used on the website -->
+        <p>Made by Louis Shi</p>
+        <p><a href="https://docs.google.com/document/d/1IXPigbXTkM06nvr4YVKfeEdMOPRV03WA4ekON2N58R8/edit?usp=sharing" class="nav-btn">Image Sources</a></p>
+    </footer>
+</body>
+</html>
